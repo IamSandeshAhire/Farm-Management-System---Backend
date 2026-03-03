@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework_simplejwt',
+    'drf_spectacular',
     'farms',
 ]
 
@@ -109,7 +110,9 @@ REST_FRAMEWORK = {
         'anon': '100/day',  # Anonymous users
         'user': '1000/day',  # Authenticated users
         'registration': '5/hour',  # Registration endpoint - prevent spam
-    }
+    },
+    # Use drf-spectacular for API documentation
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
 # JWT Settings

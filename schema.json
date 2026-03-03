@@ -1,0 +1,1580 @@
+openapi: 3.0.3
+info:
+  title: ''
+  version: 0.0.0
+paths:
+  /api/crops/:
+    get:
+      operationId: crops_list
+      description: ViewSet for Crop CRUD operations.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - crops
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCropListList'
+          description: ''
+    post:
+      operationId: crops_create
+      description: ViewSet for Crop CRUD operations.
+      tags:
+      - crops
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Crop'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Crop'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Crop'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crop'
+          description: ''
+  /api/crops/{id}/:
+    get:
+      operationId: crops_retrieve
+      description: ViewSet for Crop CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this crop.
+        required: true
+      tags:
+      - crops
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crop'
+          description: ''
+    put:
+      operationId: crops_update
+      description: ViewSet for Crop CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this crop.
+        required: true
+      tags:
+      - crops
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CropStatusUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CropStatusUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CropStatusUpdate'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CropStatusUpdate'
+          description: ''
+    patch:
+      operationId: crops_partial_update
+      description: ViewSet for Crop CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this crop.
+        required: true
+      tags:
+      - crops
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCropStatusUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCropStatusUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCropStatusUpdate'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CropStatusUpdate'
+          description: ''
+    delete:
+      operationId: crops_destroy
+      description: ViewSet for Crop CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this crop.
+        required: true
+      tags:
+      - crops
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/crops/{id}/update_status/:
+    patch:
+      operationId: crops_update_status_partial_update
+      description: Update crop status (Growing/Harvested).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this crop.
+        required: true
+      tags:
+      - crops
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCrop'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCrop'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCrop'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crop'
+          description: ''
+  /api/dashboard/dashboard/:
+    get:
+      operationId: dashboard_dashboard_retrieve
+      description: Get dashboard statistics with aggregated data.
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+          description: ''
+  /api/farmers/:
+    get:
+      operationId: farmers_list
+      description: ViewSet for Farmer CRUD operations.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - farmers
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFarmerListList'
+          description: ''
+    post:
+      operationId: farmers_create
+      description: ViewSet for Farmer CRUD operations.
+      tags:
+      - farmers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Farmer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Farmer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Farmer'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Farmer'
+          description: ''
+  /api/farmers/{id}/:
+    get:
+      operationId: farmers_retrieve
+      description: ViewSet for Farmer CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this farmer.
+        required: true
+      tags:
+      - farmers
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Farmer'
+          description: ''
+    put:
+      operationId: farmers_update
+      description: ViewSet for Farmer CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this farmer.
+        required: true
+      tags:
+      - farmers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Farmer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Farmer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Farmer'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Farmer'
+          description: ''
+    patch:
+      operationId: farmers_partial_update
+      description: ViewSet for Farmer CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this farmer.
+        required: true
+      tags:
+      - farmers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFarmer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFarmer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFarmer'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Farmer'
+          description: ''
+    delete:
+      operationId: farmers_destroy
+      description: ViewSet for Farmer CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this farmer.
+        required: true
+      tags:
+      - farmers
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/farms/:
+    get:
+      operationId: farms_list
+      description: ViewSet for Farm CRUD operations.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - farms
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFarmListList'
+          description: ''
+    post:
+      operationId: farms_create
+      description: ViewSet for Farm CRUD operations.
+      tags:
+      - farms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Farm'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Farm'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Farm'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Farm'
+          description: ''
+  /api/farms/{id}/:
+    get:
+      operationId: farms_retrieve
+      description: ViewSet for Farm CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this farm.
+        required: true
+      tags:
+      - farms
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Farm'
+          description: ''
+    put:
+      operationId: farms_update
+      description: ViewSet for Farm CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this farm.
+        required: true
+      tags:
+      - farms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Farm'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Farm'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Farm'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Farm'
+          description: ''
+    patch:
+      operationId: farms_partial_update
+      description: ViewSet for Farm CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this farm.
+        required: true
+      tags:
+      - farms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFarm'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFarm'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFarm'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Farm'
+          description: ''
+    delete:
+      operationId: farms_destroy
+      description: ViewSet for Farm CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this farm.
+        required: true
+      tags:
+      - farms
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/harvest-records/:
+    get:
+      operationId: harvest_records_list
+      description: ViewSet for HarvestRecord CRUD operations.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - harvest-records
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedHarvestRecordListList'
+          description: ''
+    post:
+      operationId: harvest_records_create
+      description: ViewSet for HarvestRecord CRUD operations.
+      tags:
+      - harvest-records
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HarvestRecord'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HarvestRecord'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HarvestRecord'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HarvestRecord'
+          description: ''
+  /api/harvest-records/{id}/:
+    get:
+      operationId: harvest_records_retrieve
+      description: ViewSet for HarvestRecord CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this harvest record.
+        required: true
+      tags:
+      - harvest-records
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HarvestRecord'
+          description: ''
+    put:
+      operationId: harvest_records_update
+      description: ViewSet for HarvestRecord CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this harvest record.
+        required: true
+      tags:
+      - harvest-records
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HarvestRecord'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HarvestRecord'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HarvestRecord'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HarvestRecord'
+          description: ''
+    patch:
+      operationId: harvest_records_partial_update
+      description: ViewSet for HarvestRecord CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this harvest record.
+        required: true
+      tags:
+      - harvest-records
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedHarvestRecord'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedHarvestRecord'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedHarvestRecord'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HarvestRecord'
+          description: ''
+    delete:
+      operationId: harvest_records_destroy
+      description: ViewSet for HarvestRecord CRUD operations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this harvest record.
+        required: true
+      tags:
+      - harvest-records
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/harvest-records/crop_revenue/:
+    get:
+      operationId: harvest_records_crop_revenue_retrieve
+      description: Get total yield and revenue per crop.
+      tags:
+      - harvest-records
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HarvestRecord'
+          description: ''
+  /api/register/:
+    post:
+      operationId: register_create
+      description: View for user registration.
+      tags:
+      - register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRegistration'
+          description: ''
+  /api/schema/:
+    get:
+      operationId: schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - ckb
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
+      tags:
+      - schema
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/token/:
+    post:
+      operationId: token_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/token/refresh/:
+    post:
+      operationId: token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/token/verify/:
+    post:
+      operationId: token_verify_create
+      description: |-
+        Takes a token and indicates if it is valid.  This view provides no
+        information about a token's fitness for a particular use.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenVerify'
+          description: ''
+components:
+  schemas:
+    Crop:
+      type: object
+      description: Serializer for Crop model.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        farm:
+          type: integer
+        farm_name:
+          type: string
+          readOnly: true
+        crop_name:
+          type: string
+          maxLength: 200
+        sowing_date:
+          type: string
+          format: date
+        expected_harvest_date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - crop_name
+      - expected_harvest_date
+      - farm
+      - farm_name
+      - id
+      - sowing_date
+      - updated_at
+    CropList:
+      type: object
+      description: Simplified serializer for listing crops.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        farm_name:
+          type: string
+          readOnly: true
+        crop_name:
+          type: string
+          maxLength: 200
+        sowing_date:
+          type: string
+          format: date
+        expected_harvest_date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+      required:
+      - crop_name
+      - expected_harvest_date
+      - farm_name
+      - id
+      - sowing_date
+    CropStatusUpdate:
+      type: object
+      description: Serializer for updating crop status.
+      properties:
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+    Dashboard:
+      type: object
+      description: Serializer for dashboard statistics.
+      properties:
+        total_farmers:
+          type: integer
+        total_farms:
+          type: integer
+        total_crops:
+          type: integer
+        total_harvested_yield:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+        total_revenue:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+      required:
+      - total_crops
+      - total_farmers
+      - total_farms
+      - total_harvested_yield
+      - total_revenue
+    Farm:
+      type: object
+      description: Serializer for Farm model.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        farmer:
+          type: integer
+        farmer_name:
+          type: string
+          readOnly: true
+        farm_name:
+          type: string
+          maxLength: 200
+        total_area:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Area in acres
+        soil_type:
+          $ref: '#/components/schemas/SoilTypeEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - farm_name
+      - farmer
+      - farmer_name
+      - id
+      - soil_type
+      - total_area
+      - updated_at
+    FarmList:
+      type: object
+      description: Simplified serializer for listing farms.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        farm_name:
+          type: string
+          maxLength: 200
+        farmer_name:
+          type: string
+          readOnly: true
+        total_area:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Area in acres
+        soil_type:
+          $ref: '#/components/schemas/SoilTypeEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - farm_name
+      - farmer_name
+      - id
+      - soil_type
+      - total_area
+    Farmer:
+      type: object
+      description: Serializer for Farmer model.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 20
+        location:
+          type: string
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - id
+      - location
+      - name
+      - phone
+      - updated_at
+      - user
+    FarmerList:
+      type: object
+      description: Simplified serializer for listing farmers.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 20
+        location:
+          type: string
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - id
+      - location
+      - name
+      - phone
+    HarvestRecord:
+      type: object
+      description: Serializer for HarvestRecord model.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        crop:
+          type: integer
+        crop_name:
+          type: string
+          readOnly: true
+        farm_name:
+          type: string
+          readOnly: true
+        harvest_date:
+          type: string
+          format: date
+        yield_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          description: Yield in kg
+        market_price_per_kg:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Price per kg
+        total_revenue:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - crop
+      - crop_name
+      - farm_name
+      - harvest_date
+      - id
+      - market_price_per_kg
+      - total_revenue
+      - updated_at
+      - yield_quantity
+    HarvestRecordList:
+      type: object
+      description: Simplified serializer for listing harvest records.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        crop_name:
+          type: string
+          readOnly: true
+        harvest_date:
+          type: string
+          format: date
+        yield_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          description: Yield in kg
+        market_price_per_kg:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Price per kg
+        total_revenue:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+      required:
+      - crop_name
+      - harvest_date
+      - id
+      - market_price_per_kg
+      - total_revenue
+      - yield_quantity
+    PaginatedCropListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CropList'
+    PaginatedFarmListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FarmList'
+    PaginatedFarmerListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FarmerList'
+    PaginatedHarvestRecordListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/HarvestRecordList'
+    PatchedCrop:
+      type: object
+      description: Serializer for Crop model.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        farm:
+          type: integer
+        farm_name:
+          type: string
+          readOnly: true
+        crop_name:
+          type: string
+          maxLength: 200
+        sowing_date:
+          type: string
+          format: date
+        expected_harvest_date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedCropStatusUpdate:
+      type: object
+      description: Serializer for updating crop status.
+      properties:
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+    PatchedFarm:
+      type: object
+      description: Serializer for Farm model.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        farmer:
+          type: integer
+        farmer_name:
+          type: string
+          readOnly: true
+        farm_name:
+          type: string
+          maxLength: 200
+        total_area:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Area in acres
+        soil_type:
+          $ref: '#/components/schemas/SoilTypeEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedFarmer:
+      type: object
+      description: Serializer for Farmer model.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 20
+        location:
+          type: string
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedHarvestRecord:
+      type: object
+      description: Serializer for HarvestRecord model.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        crop:
+          type: integer
+        crop_name:
+          type: string
+          readOnly: true
+        farm_name:
+          type: string
+          readOnly: true
+        harvest_date:
+          type: string
+          format: date
+        yield_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          description: Yield in kg
+        market_price_per_kg:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Price per kg
+        total_revenue:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    SoilTypeEnum:
+      enum:
+      - clay
+      - sandy
+      - loamy
+      - silty
+      - peaty
+      - chalky
+      - black
+      - red
+      type: string
+      description: |-
+        * `clay` - Clay
+        * `sandy` - Sandy
+        * `loamy` - Loamy
+        * `silty` - Silty
+        * `peaty` - Peaty
+        * `chalky` - Chalky
+        * `black` - Black
+        * `red` - Red
+    StatusEnum:
+      enum:
+      - Growing
+      - Harvested
+      type: string
+      description: |-
+        * `Growing` - Growing
+        * `Harvested` - Harvested
+    TokenObtainPair:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - password
+      - refresh
+      - username
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          writeOnly: true
+      required:
+      - access
+      - refresh
+    TokenVerify:
+      type: object
+      properties:
+        token:
+          type: string
+          writeOnly: true
+      required:
+      - token
+    UserRegistration:
+      type: object
+      description: Serializer for user registration.
+      properties:
+        username:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+        password_confirm:
+          type: string
+          writeOnly: true
+      required:
+      - password
+      - password_confirm
+      - username
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -26,16 +26,18 @@ A Django REST API backend system for managing agricultural farm data.
 - **Dashboard API**: Aggregated statistics including total revenue
 - **JWT Authentication**: Secure API access with token-based authentication
 - **User Registration**: API endpoint for new user registration
+- **Interactive API Documentation**: Swagger UI and OpenAPI 3.0 schema
 
 ---
 
 ## 🛠️ Tech Stack
 
 - **Python 3.10+**
-- **Django 6.0**
+- **Django 4.2**
 - **Django REST Framework**
 - **PostgreSQL** (Required)
 - **JWT Authentication** (djangorestframework-simplejwt)
+- **API Documentation** (drf-spectacular - Swagger/OpenAPI)
 - **python-dotenv** (Environment variables)
 
 ---
@@ -304,6 +306,24 @@ The server will start at: **http://127.0.0.1:8000/**
 ---
 
 ## 📖 API Documentation
+
+### Swagger/OpenAPI Documentation
+
+The API includes interactive Swagger documentation that allows you to:
+- Browse all available endpoints
+- Test API calls directly from the browser
+- View request/response schemas
+- See authentication requirements
+
+**Available Documentation URLs:**
+
+| URL | Description |
+|-----|-------------|
+| `/api/docs/` | Swagger UI (recommended) |
+| `/api/redoc/` | ReDoc alternative UI |
+| `/api/schema/` | Raw OpenAPI 3.0 JSON schema |
+
+**Access:** Open `http://127.0.0.1:8000/api/docs/` in your browser.
 
 ### Authentication Flow
 

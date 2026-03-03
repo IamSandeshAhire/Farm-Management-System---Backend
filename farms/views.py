@@ -333,6 +333,7 @@ class HarvestRecordViewSet(viewsets.ModelViewSet):
 class DashboardViewSet(viewsets.ViewSet):
     """ViewSet for dashboard statistics."""
     permission_classes = [IsAuthenticatedOrReadOnly]
+    serializer_class = DashboardSerializer
     
     @action(detail=False, methods=['get'], permission_classes=[IsAuthenticated])
     def dashboard(self, request):
