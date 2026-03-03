@@ -47,3 +47,8 @@ Thumbs.db
 # Environment variables
 .env
 .env.local
+
+# Test files
+full_auth_test.py
+test_jwt.py
+verify_fixes.py
