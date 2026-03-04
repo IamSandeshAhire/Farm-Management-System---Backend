@@ -53,7 +53,7 @@ A Django REST API backend system for managing agricultural farm data.
 
 ```bash
 # Navigate to project directory
-cd farm_project
+cd Farm-Management-System---Backend
 
 # Create virtual environment
 python -m venv venv
